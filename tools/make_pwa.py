@@ -5,7 +5,7 @@ root = sys.argv[1] if len(sys.argv) > 1 else "."
 FILES = ["index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
          "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon.ico"]
 manifest = {
-    "id": "./", "name": "土壤修复 Soil Recovery", "short_name": "土壤修复",
+    "id": "/soilimprovement/", "name": "土壤修复 Soil Recovery", "short_name": "土壤修复",
     "description": "Dr. Huang Jui-chang's soil research and soil recovery methods, in English, Simplified Chinese, Traditional Chinese and Malay. Works offline.",
     "lang": "en", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone",
     "background_color": "#F2F4EE", "theme_color": "#2B2119", "categories": ["education", "productivity"],
