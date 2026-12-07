@@ -1077,7 +1077,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
         <li>Split doses by growth stage. Avoid fixed-formula compound fertilizer that ignores what is already in the soil.</li>
         <li><b>Cut base fertilizer according to soil EC</b> (the melon handbook rule, EC 1:5):
           <div class="tablewrap" style="margin-top:6px"><table>
-            <thead><tr><th data-ect="Soil EC ({{u}})">Soil EC (dS/m)</th><th>Base fertilizer</th></tr></thead>
+            <thead><tr><th data-ect="Soil EC ({{u,}})">Soil EC (dS/m)</th><th>Base fertilizer</th></tr></thead>
             <tbody>
               <tr><td class="num" data-ect="above {{0.4}}">above 0.4</td><td>None</td></tr>
               <tr><td class="num" data-ect="{{0.3}} – {{0.4}}">0.3 – 0.4</td><td>Cut usual amount by ¾</td></tr>
@@ -2005,13 +2005,13 @@ LP_RANGE.ecrule=(fig,v)=>{
    readout are shown in the unit and lab method chosen in the soil checker, and its slider follows the reading. */
 function ecruleUnit(){const m=document.getElementById('ec-method'),u=document.getElementById('ec-unit');
   if(!m||!u||typeof ecCur!=='function')return{s:null,u:'dS/m',m:'EC 1:5',tag:'dS/m'};const s=ecCur(),uu=EC_UNIT_TXT[s.u]||'dS/m',mm=s.m==='ECe'?'ECe':'EC '+s.m;
-  return{s,u:uu,m:mm,tag:uu+(s.m==='1:5'?'':' ('+mm+')')}}
+  return{s,u:uu,m:mm,tag:s.m==='1:5'?uu:uu.replace(/ \((\d+)\)$/,' $1')+' ('+mm+')'}}
 /* Other pictures that quote a soil EC (values written as EC 1:5 in dS/m) show it in the chosen unit and method.
    Captions are matched by figure kind; SVG texts carry their own data-ect template. */
 const EC_CAPS={salt:{flood:"Dr. Huang's fix: stir the soil, flood it for about a week, drain, then retest. Repeat until EC is below {{0.6}} {{u}}. In Budai, deep ploughing plus flooding took EC from {{3.41}} to {{0.33}}."},
   rot:{'':'The flood leaches salt and drowns nematodes, and the rice adds organic matter when ploughed in. Measured in a greenhouse: nematodes 204 → 31 (limit under 40), EC {{0.63}} → {{0.33}} {{u}}.'},
   saltcrop:{over:"Above Dr. Huang's {{0.6}} target most crops lose yield. Flush the salt before planting."}};
-function ecFigSync(U){const fill=t=>t.replace(/\{\{([\d.]+)\}\}/g,(m,v)=>ecruleNum(parseFloat(v))).replace(/\{\{u\}\}/g,U.tag),key=U.tag+'|'+(U.s?U.s.t:'');
+function ecFigSync(U){const fill=t=>t.replace(/\{\{([\d.]+)\}\}/g,(m,v)=>ecruleNum(parseFloat(v))).replace(/\{\{u\}\}/g,U.tag).replace(/\{\{u,\}\}/g,()=>{const b=U.u.replace(/ \((\d+)\)$/,' $1');return U.tag===U.u?b:b+', '+U.m}),key=U.tag+'|'+(U.s?U.s.t:'');
   const set=(el,t)=>{if(el.dataset.ecu===key)return;el.dataset.ecu=key;el.textContent=fill(t)};
   const sum=document.querySelector('#v-playbook .steps>li:nth-child(3) p.sum');if(sum&&!sum.dataset.ect)sum.dataset.ect="Flood about a week, drain, retest until EC is under {{0.6}}; add drains if water won't leave.";
   document.querySelectorAll('[data-ect]').forEach(el=>set(el,el.dataset.ect));
@@ -2969,7 +2969,7 @@ function convHtml(h){return h.split(/(<[^>]+>)/).map(p=>p.startsWith('<')?p:conv
 const SC=new WeakMap();
 function scriptPass(root){const W=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);let n;while(n=W.nextNode()){const v=n.nodeValue;if(!/[\u3400-\u9fff]/.test(v)&&!SC.has(n))continue;if(n.parentElement&&n.parentElement.closest('[data-noi18n],script,style'))continue;let r=SC.get(n);if(!r||v!==r.out){r={src:v,out:v};SC.set(n,r)}const want=LANG.startsWith('zh')?convScript(r.src):r.src;if(want!==v)n.nodeValue=want;r.out=want}}
 function stripZh(h){return h.replace(RE_SPAN_LEAD,'$1').replace(RE_SPAN_TAIL,'').replace(/\s*[（(]\s*<span class="zh">[^<]*<\/span>\s*[）)]/g,'').replace(/\s*<span class="zh">[^<]*<\/span>/g,'')}
-const EC_TAG=/(?:µS\/cm|mS\/cm|mmhos\/cm|ppm \((?:500|700)\)|dS\/m)(?: \((?:ECe|EC 1:2\.5|EC 1:2|EC 1:1)\))?/g;
+const EC_TAG=/(?:µS\/cm|mS\/cm|mmhos\/cm|ppm \((?:500|700)\)|ppm (?:500|700)|dS\/m)(?: \((?:ECe|EC 1:2\.5|EC 1:2|EC 1:1)\)|, (?:ECe|EC 1:2\.5|EC 1:2|EC 1:1))?/g;
 function tr(s){if(!LANG||LANG==='en'||!s)return s;const D=I18N_DICT[LANG];if(!D)return s;let {key,nums}=i18nKey(s);let t=D[key];if(t)return fillNums(t,nums);
   const tags=[];const s2=String(s).replace(EC_TAG,m=>{tags.push(m);return 'dS/m'});if(!tags.some(x=>x!=='dS/m'))return s;
   ({key,nums}=i18nKey(s2));t=D[key];if(!t)return s;let i=0;return fillNums(t,nums).replace(/dS\/m/g,()=>tags[Math.min(i++,tags.length-1)])}
