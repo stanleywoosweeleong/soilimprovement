@@ -363,6 +363,10 @@ html:not([lang^="zh"]) #v-sources .zh,html:not([lang^="zh"]) #v-library .zh{disp
   body.nav-open .navtoggle svg{transform:rotate(180deg)}
   .navrow nav.tabs{display:none;position:absolute;left:0;right:0;top:100%;z-index:16;background:var(--humus);grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));max-height:calc(100vh - 120px);overflow-y:auto;box-shadow:0 12px 24px rgba(0,0,0,.35)}
   body.nav-open .navrow nav.tabs{display:grid}
+  /* phones: the bottom bar lists the sections, as in the Plant Physiology app, so the top section menu is not shown */
+  .tabbar .navrow{display:none}.tabbar{position:static;box-shadow:none}
+}
+@media (max-width:360px){.hdr-sub{font-size:.76rem;letter-spacing:-.01em}
   /* Section menu as a soil profile: humus on top, then topsoil, subsoil and sandy parent material,
      with the section buttons as pebbles. A scrim dims the page so the menu reads as a layer on top. */
   .navrow nav.tabs{
@@ -751,6 +755,7 @@ figure[data-kind="heal"] .lp-range output{text-align:left;font-weight:800;color:
         <button type="button" data-lang="ms" lang="ms">Bahasa Melayu<svg class="tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></button>
       </div>
     </div>
+    <button type="button" id="shareBtn" class="themebtn" aria-label="Share this app" title="Share this app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button>
     </div>
     <div class="idrow">
       <div>
@@ -776,7 +781,6 @@ figure[data-kind="heal"] .lp-range output{text-align:left;font-weight:800;color:
       <a href="#glossary">Glossary</a>
       <a href="#sources">Sources</a>
     </nav>
-    <button type="button" id="shareBtn" class="themebtn" aria-label="Share this app" title="Share this app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button>
   </div>
   <div class="horizon" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
