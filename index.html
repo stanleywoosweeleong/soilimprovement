@@ -22,7 +22,8 @@
 /* Layout: field-notebook app. Dark humus header band with a soil-horizon strip, tabbed views, content column ≤1080px. */
 :root{
   --f-cjk:"Noto Sans SC","Noto Sans TC";
-  --bg:#F2F4EE; --surface:#FFFFFF; --sunk:#E8ECE3; --ink:#18201A; --muted:#4B564C; --line:#D3DACD;
+  /* Paper white (#FBFAF5) instead of pure white: less glare on a bright phone for long reading, text contrast still above 14:1. The QR code keeps pure white. */
+  --bg:#EFF0E8; --surface:#FBFAF5; --sunk:#E7E9DF; --ink:#18201A; --muted:#4B564C; --line:#D3DACD;
   --humus:#2B2119; --humus-ink:#F3ECE1; --humus-muted:#C4B39C;
   --accent:#12704A; --accent-soft:#DCEEE3; --clay:#B5802A; --clay-soft:#F4E7CF;
   --good:#1F7A3E; --warn:#A66300; --bad:#B3261E; --good-bg:#E1F2E6; --warn-bg:#FBEBD2; --bad-bg:#F9E0DE;
