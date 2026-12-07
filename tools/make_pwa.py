@@ -77,7 +77,7 @@ async function fontFromCache(request) {
   const hit = await cache.match(request.url);
   if (hit) return hit;
   const res = await fontFetch(request.url);
-  if (res.ok) cache.put(request.url, res.clone());
+  if (res.ok) await cache.put(request.url, res.clone());
   return res;
 }
 
