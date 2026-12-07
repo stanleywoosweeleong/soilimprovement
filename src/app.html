@@ -996,17 +996,17 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
       </ul>
     </div></li>
     <li><div>
-      <h3>Flush out excess salt (if EC &gt; 0.6)</h3>
+      <h3 data-ect="Flush out excess salt (if EC &gt; {{0.6}})">Flush out excess salt (if EC &gt; 0.6)</h3>
       <ul>
         <li>First test irrigation water EC. If it is salty, use deeper wells (over 120 m in coastal Taiwan) or another low-EC source.</li>
         <li>Till or stir the soil, then flood so water stands above the surface.</li>
         <li>Hold the flood for about one week, then drain.</li>
-        <li>Retest EC. Repeat until it is below 0.6 dS/m.</li>
+        <li data-ect="Retest EC. Repeat until it is below {{0.6}} {{u}}.">Retest EC. Repeat until it is below 0.6 dS/m.</li>
         <li>Well-drained soil does not need stirring. Simply flood and drain repeatedly until EC is normal.</li>
         <li>If water still won't drain, install <b>subsurface drains</b>: gravel-filled trenches with perforated pipe. Where there is no natural outlet, bury a 500-litre collection drum in a corner of the greenhouse and pump it out.</li>
         <li>Other options: bring in clean soil, replace the topsoil, or grow salt-absorbing crops (maize, sesbania <span class="zh">田菁</span>) and plough them in.</li>
       </ul>
-      <p class="why">Result in Budai: EC 3.41 → 0.33 dS/m with deep ploughing plus flooding.</p>
+      <p class="why" data-ect="Result in Budai: EC {{3.41}} → {{0.33}} {{u}} with deep ploughing plus flooding.">Result in Budai: EC 3.41 → 0.33 dS/m with deep ploughing plus flooding.</p>
     </div></li>
     <li><div>
       <h3>Correct pH toward 5.5–6.8 (ideally about 6.5)</h3>
@@ -1057,13 +1057,13 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
         <li>Split doses by growth stage. Avoid fixed-formula compound fertilizer that ignores what is already in the soil.</li>
         <li><b>Cut base fertilizer according to soil EC</b> (the melon handbook rule, EC 1:5):
           <div class="tablewrap" style="margin-top:6px"><table>
-            <thead><tr><th>Soil EC (dS/m)</th><th>Base fertilizer</th></tr></thead>
+            <thead><tr><th data-ect="Soil EC ({{u}})">Soil EC (dS/m)</th><th>Base fertilizer</th></tr></thead>
             <tbody>
-              <tr><td class="num">above 0.4</td><td>None</td></tr>
-              <tr><td class="num">0.3 – 0.4</td><td>Cut usual amount by ¾</td></tr>
-              <tr><td class="num">0.2 – 0.3</td><td>Cut usual amount by ¼</td></tr>
-              <tr><td class="num">0.1 – 0.2</td><td>Usual amount</td></tr>
-              <tr><td class="num">below 0.1</td><td>Full recommended rate</td></tr>
+              <tr><td class="num" data-ect="above {{0.4}}">above 0.4</td><td>None</td></tr>
+              <tr><td class="num" data-ect="{{0.3}} – {{0.4}}">0.3 – 0.4</td><td>Cut usual amount by ¾</td></tr>
+              <tr><td class="num" data-ect="{{0.2}} – {{0.3}}">0.2 – 0.3</td><td>Cut usual amount by ¼</td></tr>
+              <tr><td class="num" data-ect="{{0.1}} – {{0.2}}">0.1 – 0.2</td><td>Usual amount</td></tr>
+              <tr><td class="num" data-ect="below {{0.1}}">below 0.1</td><td>Full recommended rate</td></tr>
             </tbody></table></div></li>
         <li><b>Melon split</b> (% of each nutrient): N 40 / 40 / 20, P 50 / 20 / 30, K 30 / 20 / 50. The three doses are base (before planting), first top-dress (5–7 days after pollination, after fruit thinning) and second top-dress (21–28 days after pollination, when netting completes).</li>
       </ul>
@@ -1073,7 +1073,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
       <ul>
         <li>In greenhouses, rotate with flooded paddy rice. This leaches salt, reduces nematodes, and the rice or green manure adds organic matter when ploughed in.</li>
         <li>Green manure suppresses weeds, improves fertility and protects soil from erosion.</li>
-        <li>Measured result of a rice rotation in a greenhouse: EC fell from 0.63 to 0.33 dS/m, and nematodes from 204 to 31 per 100 g soil (limit: under 40).</li>
+        <li data-ect="Measured result of a rice rotation in a greenhouse: EC fell from {{0.63}} to {{0.33}} {{u}}, and nematodes from 204 to 31 per 100 g soil (limit: under 40).">Measured result of a rice rotation in a greenhouse: EC fell from 0.63 to 0.33 dS/m, and nematodes from 204 to 31 per 100 g soil (limit: under 40).</li>
         <li>Chop crop residues and wet them before ploughing in, so they break down faster.</li>
         <li>Plough melon fields within 1–2 days after harvest to cut <i>Monosporascus</i> root-rot spores.</li>
         <li>Before planting, shrimp or crab shell powder (rich in chitin) lowers root-knot nematode egg numbers.</li>
@@ -1993,6 +1993,7 @@ const EC_CAPS={salt:{flood:"Dr. Huang's fix: stir the soil, flood it for about a
   saltcrop:{over:"Above Dr. Huang's {{0.6}} target most crops lose yield. Flush the salt before planting."}};
 function ecFigSync(U){const fill=t=>t.replace(/\{\{([\d.]+)\}\}/g,(m,v)=>ecruleNum(parseFloat(v))).replace(/\{\{u\}\}/g,U.tag),key=U.tag+'|'+(U.s?U.s.t:'');
   const set=(el,t)=>{if(el.dataset.ecu===key)return;el.dataset.ecu=key;el.textContent=fill(t)};
+  const sum=document.querySelector('#v-playbook .steps>li:nth-child(3) p.sum');if(sum&&!sum.dataset.ect)sum.dataset.ect="Flood about a week, drain, retest until EC is under {{0.6}}; add drains if water won't leave.";
   document.querySelectorAll('[data-ect]').forEach(el=>set(el,el.dataset.ect));
   Object.entries(EC_CAPS).forEach(([k,m])=>document.querySelectorAll(`figure[data-kind="${k}"] .lp-cap`).forEach(p=>{const w=p.dataset.when||'';if(m[w]!=null)set(p,m[w])}));
   document.querySelectorAll('figure[data-kind="saltcrop"] .lp-range input').forEach(i=>i.dispatchEvent(new Event('input')))}
