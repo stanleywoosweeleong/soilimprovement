@@ -1,5 +1,19 @@
 {
- "k100900": "Think what the word means",
- "k100901": "Tap to flip the card and check",
- "k100902": "Mark yourself: \"I knew it\" or \"Still learning\""
+ "k100900": "Which word is it?",
+ "k100901": "Read the meaning, then tap the word it describes. Eight quick rounds.",
+ "k100902": "Start the game",
+ "k100903": "Round {0} of {1}",
+ "k100904": "Streak {0}",
+ "k100905": "Right!",
+ "k100906": "Right! That is a streak.",
+ "k100907": "Not quite.",
+ "k100908": "Next word",
+ "k100909": "See my score",
+ "k100910": "Perfect! You know your soil words.",
+ "k100911": "Well done!",
+ "k100912": "A good start. Play again to learn more words.",
+ "k100913": "Best streak: {0}",
+ "k100914": "Words to review. Tap one to look it up:",
+ "k100915": "Play again",
+ "k100916": "{0} of 3 stars"
 }
