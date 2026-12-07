@@ -552,7 +552,17 @@ button,a,summary,label,select,input,textarea,[role=button],.dock,.dk-sheet,#dkSh
 .steps .lp,.card .lp{background:var(--sunk);border:0;padding:12px}
 .steps .lp .lp-art{background:var(--surface)}
 .steps .lp{margin:10px 0 4px -58px}
-@media (max-width:700px){.steps .lp{margin-left:-48px}}
+/* Phones: the number sits beside the title only; the summary, figure and "Show how" use the card's full width */
+@media (max-width:700px){
+  .steps>li{display:block}
+  .steps>li::before{float:left;margin:0 10px 2px 0}
+  .steps>li>*{min-width:0}
+  .steps .step-art{width:44px;margin:0 0 4px 8px}
+  .steps h3{min-height:34px;display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;line-height:1.3}
+  .steps .sum{clear:both;padding-top:6px}
+  .steps .lp{margin-left:0;clear:both}
+  .steps details.more{clear:both}
+}
 .lp-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .lp-ref{font:600 .72rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex-basis:100%}
 .lp-t{font:700 1.05rem/1.25 var(--f-display);color:var(--ink)}
