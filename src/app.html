@@ -635,6 +635,11 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
 .fc-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.fc-btns .btn{flex:1 1 140px;justify-content:center}
 .fc-miss{display:inline-block;text-align:left;margin:4px 0 10px}
 @media (prefers-reduced-motion: reduce){.fc-in{transition:none}}
+figure[data-kind="heal"] .lp-range{grid-template-columns:1fr;row-gap:6px}
+figure[data-kind="heal"] .lp-range output{text-align:left;font-weight:800;color:var(--accent)}
+.heal-ticks{grid-column:1;display:flex;justify-content:space-between;padding:0 1px;margin-top:-6px}
+.heal-ticks button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:700 .8rem var(--f-mono);cursor:pointer;padding:0;display:grid;place-items:center}
+.heal-ticks button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .ev-acts{margin:0 0 12px!important;gap:8px!important}
 .chk-ic{list-style:none;padding-left:0!important}.chk-ic>li{position:relative;padding-left:34px}.chk-ic>li>svg.il{position:absolute;left:0;top:0;width:24px;height:24px}
 .mic-amf{margin-top:14px}.mic-amf .eyebrow{margin-bottom:6px}
@@ -2760,6 +2765,12 @@ function mountFUN(){
   const html=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
   const cyc=document.querySelector('#v-overview figure[data-kind="cycle"]')||document.getElementById('hero-art').closest('.card,figure');
   if(cyc){const h=html(F_HEAL());cyc.after(h);
+    /* numbered stops under the slider: it moves in whole steps, so show where they are, and let each be tapped */
+    const rg=h.querySelector('.lp-range input'),tk=document.createElement('div');tk.className='heal-ticks';
+    tk.innerHTML=HEAL_STEPS.map((n,k)=>`<button type="button" data-k="${k}" aria-label="${n}">${k}</button>`).join('');
+    rg.after(tk);const mark=()=>tk.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===+rg.value)));
+    tk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();rg.value=b.dataset.k;rg.dispatchEvent(new Event('input'))});
+    rg.addEventListener('input',mark);mark();
     const q=html(`<div class="card quiz"><div class="eyebrow">Quiz · 6 questions</div><h3>Be the soil doctor</h3><div class="qz-prog"></div><div class="qz-body"></div></div>`);h.after(q);quizMount(q)}
 }
 
