@@ -33,6 +33,10 @@ The picture code is in `src/app.html` between `/*FIGJS*/` and `/*/FIGJS*/` (styl
 
 Yields and rates are shown per **acre** (converted from the papers' per-0.1-hectare figures).
 
+### Moving between sections
+
+A bar at the bottom of the screen works like the one in the Plant Physiology app: it shows the section you are in (tap it for a numbered list of all sections), with previous and next buttons and a thin progress line. The nine teaching sections are numbered; the glossary and sources come last, after a divider. A quick double tap moves only one section.
+
 ## Install and offline use
 
 The app is a Progressive Web App. Open it once while online and it saves itself on the device, including the fonts it uses; after that it opens with no connection.
