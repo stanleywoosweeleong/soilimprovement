@@ -37,6 +37,8 @@ def check(d):
             bad.append((k, "missing")); continue
         if Counter(PH.findall(en)) != Counter(PH.findall(t)): bad.append((k, "placeholder"))
         if Counter(TAG.findall(en)) != Counter(TAG.findall(t)): bad.append((k, "tags"))
+        # the page turns every number outside tags into {n} before lookup, so a key with a literal digit never matches
+        if re.search(r"\d", PH.sub("", "".join(p for p in TAG.split(en)))): bad.append((k, "literal digit in English key"))
     return bad
 
 cc = OpenCC("s2tw")
