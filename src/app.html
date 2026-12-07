@@ -641,7 +641,8 @@ figure[data-kind="heal"] .lp-range output{text-align:left;font-weight:800;color:
 .heal-ticks button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);font:700 .8rem var(--f-mono);cursor:pointer;padding:0;display:grid;place-items:center}
 .heal-ticks button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .os-steps{margin:0;padding-left:20px;display:grid;gap:8px;font-size:.95rem}
-.os-intro{margin:0 0 12px}.os .lp{margin:0 0 14px}.os-src{margin-top:12px}
+.os-intro{margin:0 0 12px}.os .lp{margin:0 0 14px}.os-src{margin-top:12px}.grid2+.os{margin-top:16px}
+@media(min-width:900px){.os{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;align-items:start}.os>*{grid-column:1/-1}.os>.lp{grid-column:1}.os>.os-steps{grid-column:2}}
 .ev-acts{margin:0 0 12px!important;gap:8px!important}
 .chk-ic{list-style:none;padding-left:0!important}.chk-ic>li{position:relative;padding-left:34px}.chk-ic>li>svg.il{position:absolute;left:0;top:0;width:24px;height:24px}
 .mic-amf{margin-top:14px}.mic-amf .eyebrow{margin-bottom:6px}
@@ -1147,22 +1148,6 @@ figure[data-kind="heal"] .lp-range output{text-align:left;font-weight:800;color:
         <li><b>The "second seed" rule</b>: every practice should let both the crop seed and the microbe spore thrive.</li>
       </ul>
     </div>
-    <div class="card os" id="open-salt">
-      <div class="eyebrow">Open field and coastal soils · FAO guidance, not Dr. Huang</div>
-      <h3>Salty soil outside a greenhouse</h3>
-      <p class="os-intro">Dr. Huang's papers deal with greenhouse soil only. The steps below come from FAO guidance on salt-affected land, listed under Sources at the bottom of this card. In the open, rain usually leaches salt for you, so test EC before you treat.</p>
-      <ol class="os-steps">
-        <li><b>Check the water first.</b> If the irrigation water is salty, leaching with it only adds salt. Use the cleanest water you have, such as rainwater or a deeper well.</li>
-        <li><b>Let the rain do the work.</b> Rain between crops, and watering before planting, can leach salt out of the root zone. Loosen the soil first so the water soaks in.</li>
-        <li><b>Give a little extra water.</b> In dry spells, apply more than the crop uses so some water passes below the roots. FAO calls this the leaching requirement; its water tables assume about 15–20% of the water drains through.</li>
-        <li><b>Make sure it drains.</b> Leaching only works if the water leaves. Without drainage the water table rises and brings the salt back up. Use field drains or buried perforated pipe, and break any hardpan.</li>
-        <li><b>For sodium, use gypsum.</b> If the soil turns sticky when wet, sets hard when dry and lets water in poorly (often from sea water or some well water), gypsum adds calcium that pushes the sodium out; then leach. Gypsum does not help when the cause is a hardpan or a high water table.</li>
-        <li><b>Plant where the salt is lowest.</b> On beds, salt collects at the top of the ridge as water evaporates. Plant on the sloping side, just above the water line.</li>
-        <li><b>Cover the soil.</b> Keep mulch or crop residue on the surface so less water evaporates and pulls salt up.</li>
-        <li><b>Grow a salt-tolerant crop while it recovers.</b> FAO names barley and rice as reclamation crops. The crop salt table in the Soil test checker helps you pick others.</li>
-      </ol>
-      <p class="note os-src"><b>Sources (not Dr. Huang):</b> <a href="https://www.fao.org/4/t0234e/T0234E03.htm" target="_blank" rel="noopener">FAO Irrigation and Drainage Paper 29 Rev. 1, Water Quality for Agriculture</a> (Ayers &amp; Westcot, 1985), chapter 2 on salinity (leaching, drainage, bed shape, reclamation crops) and <a href="https://www.fao.org/4/t0234e/T0234E04.htm" target="_blank" rel="noopener">chapter 3 on infiltration</a> (gypsum); <a href="https://www.fao.org/3/i7318en/I7318EN.pdf" target="_blank" rel="noopener">Handbook for Saline Soil Management</a> (FAO and Lomonosov Moscow State University, 2018), on drainage and mulch.</p>
-    </div>
     <div class="card">
       <div class="eyebrow">Adapting to Malaysia</div>
       <h3>Notes for tropical, high-rainfall farms</h3>
@@ -1174,6 +1159,22 @@ figure[data-kind="heal"] .lp-range output{text-align:left;font-weight:800;color:
       </ul>
       <p class="note">These adaptation notes combine Dr. Huang's findings with general tropical soil practice. They are not taken from the papers.</p>
     </div>
+  </div>
+  <div class="card os" id="open-salt">
+    <div class="eyebrow">Open field and coastal soils · FAO guidance, not Dr. Huang</div>
+    <h3>Salty soil outside a greenhouse</h3>
+    <p class="os-intro">Dr. Huang's papers deal with greenhouse soil only. The steps below come from FAO guidance on salt-affected land, listed under Sources at the bottom of this card. In the open, rain usually leaches salt for you, so test EC before you treat.</p>
+    <ol class="os-steps">
+      <li><b>Check the water first.</b> If the irrigation water is salty, leaching with it only adds salt. Use the cleanest water you have, such as rainwater or a deeper well.</li>
+      <li><b>Let the rain do the work.</b> Rain between crops, and watering before planting, can leach salt out of the root zone. Loosen the soil first so the water soaks in.</li>
+      <li><b>Give a little extra water.</b> In dry spells, apply more than the crop uses so some water passes below the roots. FAO calls this the leaching requirement; its water tables assume about 15–20% of the water drains through.</li>
+      <li><b>Make sure it drains.</b> Leaching only works if the water leaves. Without drainage the water table rises and brings the salt back up. Use field drains or buried perforated pipe, and break any hardpan.</li>
+      <li><b>For sodium, use gypsum.</b> If the soil turns sticky when wet, sets hard when dry and lets water in poorly (often from sea water or some well water), gypsum adds calcium that pushes the sodium out; then leach. Gypsum does not help when the cause is a hardpan or a high water table.</li>
+      <li><b>Plant where the salt is lowest.</b> On beds, salt collects at the top of the ridge as water evaporates. Plant on the sloping side, just above the water line.</li>
+      <li><b>Cover the soil.</b> Keep mulch or crop residue on the surface so less water evaporates and pulls salt up.</li>
+      <li><b>Grow a salt-tolerant crop while it recovers.</b> FAO names barley and rice as reclamation crops. The crop salt table in the Soil test checker helps you pick others.</li>
+    </ol>
+    <p class="note os-src"><b>Sources (not Dr. Huang):</b> <a href="https://www.fao.org/4/t0234e/T0234E03.htm" target="_blank" rel="noopener">FAO Irrigation and Drainage Paper 29 Rev. 1, Water Quality for Agriculture</a> (Ayers &amp; Westcot, 1985), chapter 2 on salinity (leaching, drainage, bed shape, reclamation crops) and <a href="https://www.fao.org/4/t0234e/T0234E04.htm" target="_blank" rel="noopener">chapter 3 on infiltration</a> (gypsum); <a href="https://www.fao.org/3/i7318en/I7318EN.pdf" target="_blank" rel="noopener">Handbook for Saline Soil Management</a> (FAO and Lomonosov Moscow State University, 2018), on drainage and mulch.</p>
   </div>
 </section>
 
