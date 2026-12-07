@@ -1,5 +1,5 @@
 {
- "k100800": "Open field or coastal field? See <b>Salty soil outside a greenhouse</b> below. That guidance is from FAO, not Dr. Huang.",
+ "k100800": "Open field or coastal field? See",
  "k100801": "Open field and coastal soils · FAO guidance, not Dr. Huang",
  "k100802": "Salty soil outside a greenhouse",
  "k100803": "Dr. Huang's papers deal with greenhouse soil only. The steps below come from FAO guidance on salt-affected land, listed under Sources at the bottom of this card. In the open, rain usually leaches salt for you, so test EC before you treat.",
@@ -26,6 +26,6 @@
  "k100824": "(FAO and Lomonosov Moscow State University, {0}), on drainage and mulch.",
  "k100825": "Under a greenhouse roof the soil is flooded for about a week and drained. In the open field, rain or extra irrigation carries salt down to drains, seedlings sit on the sloping side of raised beds, and mulch covers the top.",
  "k100826": "Where",
- "k100827": "— Ayers &amp; Westcot, {0}. Crop salt tolerance, Tables {1} and {2} (Salt tolerance by crop card); leaching, drainage and gypsum (Salty soil outside a greenhouse card). Not Dr. Huang's work.",
+ "k100827": "below. That guidance is from FAO, not Dr. Huang.",
  "k100828": "— FAO and Lomonosov Moscow State University, {0}. Drainage and mulch on salt-affected land (Salty soil outside a greenhouse card). Not Dr. Huang's work."
 }
