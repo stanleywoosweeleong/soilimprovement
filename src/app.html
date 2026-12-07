@@ -510,6 +510,8 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
 /* player-style bottom bar (as in the Plant Physiology app): where you are, previous, next; tap "where" for all sections */
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* iOS: a quick double tap on a button zooms the page; manipulation keeps pinch-zoom but drops double-tap zoom */
+button,a,summary,label,select,input,textarea,[role=button],.dock,.dk-sheet,#dkSheet{touch-action:manipulation}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:26;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .dk-prog{height:4px;background:var(--line)}.dk-prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:0 2px 2px 0}
 .dk-in{display:flex;align-items:center;gap:10px;padding-block:8px}
