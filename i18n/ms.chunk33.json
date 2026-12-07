@@ -1,8 +1,8 @@
 {
- "k101000": "Jangan kapur berdasarkan laporan ini: kalsium dan magnesium sudah tinggi. pH rendah dengan kalsium dan magnesium tinggi biasanya berpunca daripada baja yang mengasidkan (ammonium, sulfur). Kurangkan baja ammonium, uji semula pH, dan kapur hanya jika ujian keperluan kapur memintanya. Dalam tanah berasid, kalium, kalsium dan magnesium hanyut dan aluminium menjadi beracun. Pada pH rendah, fosforus terikat pada besi dan aluminium, jadi tambah bakteria pelarut fosfat dan bahan organik. Pilih AMF yang sesuai untuk tanah berasid.",
+ "k101000": "Jangan kapur berdasarkan laporan ini: kalsium dan magnesium sudah tinggi. pH rendah dengan kalsium dan magnesium tinggi sering berpunca daripada baja yang mengasidkan (ammonium, sulfur). Kurangkan baja ammonium, uji semula pH, dan kapur hanya jika ujian keperluan kapur memintanya. Dalam tanah berasid, kalium, kalsium dan magnesium hanyut dan aluminium menjadi beracun. Pada pH rendah, fosforus terikat pada besi dan aluminium, jadi tambah bakteria pelarut fosfat dan bahan organik. Pilih AMF yang sesuai untuk tanah berasid.",
  "k101001": "Tabur kapur pertanian (kalsium karbonat) berdasarkan ujian keperluan kapur, dengan sasaran kira-kira {0}. Bukan dolomit atau kapur GML: magnesium sudah tinggi. Dalam tanah berasid, kalium, kalsium dan magnesium hanyut dan aluminium menjadi beracun. Pada pH rendah, fosforus terikat pada besi dan aluminium, jadi tambah bakteria pelarut fosfat dan bahan organik. Pilih AMF yang sesuai untuk tanah berasid.",
- "k101002": "Kapur hanya sebanyak yang diminta oleh ujian keperluan kapur, dengan sasaran kira-kira {0}, dan gunakan dolomit atau kapur GML, bukan kapur kalsium: kalsium sudah tinggi. Dalam tanah berasid, kalium, kalsium dan magnesium hanyut dan aluminium menjadi beracun. Pada pH rendah, fosforus terikat pada besi dan aluminium, jadi tambah bakteria pelarut fosfat dan bahan organik. Pilih AMF yang sesuai untuk tanah berasid.",
- "k101003": "Elakkan kapur kalsium dan gipsum; untuk keasidan, gunakan hanya dos dolomit yang diukur di atas. Tanah tinggi Ca boleh menyebabkan tanaman kekurangan Mg dan unsur surih, yang mengundang penyakit bawaan tanah (seperti kacang tanah di Yunlin).",
+ "k101002": "Kalsium sudah tinggi: kapur hanya jika ujian keperluan kapur memintanya, dengan sasaran kira-kira {0}, dan gunakan dos terkecil yang diberikan. Dolomit atau kapur GML menambah kurang kalsium berbanding kapur kalsium. Dalam tanah berasid, kalium, kalsium dan magnesium hanyut dan aluminium menjadi beracun. Pada pH rendah, fosforus terikat pada besi dan aluminium, jadi tambah bakteria pelarut fosfat dan bahan organik. Pilih AMF yang sesuai untuk tanah berasid.",
+ "k101003": "Elakkan kapur kalsium dan gipsum. Untuk keasidan, ikut ujian keperluan kapur di atas. Tanah tinggi Ca boleh menyebabkan tanaman kekurangan Mg dan unsur surih, yang mengundang penyakit bawaan tanah (seperti kacang tanah di Yunlin).",
  "k101004": "Kapur pertanian (kalsium karbonat) jika pH rendah, bukan dolomit atau kapur GML: magnesium sudah tinggi. Gipsum menambah garam, jadi tunggu sehingga ujian semula menunjukkan EC {0} atau lebih rendah.",
  "k101005": "Kapur pertanian (kalsium karbonat) jika pH rendah, atau gipsum jika pH sudah sesuai. Bukan dolomit atau kapur GML: magnesium sudah tinggi.",
  "k101006": "Hentikan bahan pembaik tanah yang mengandungi Mg, termasuk dolomit dan kapur GML. Biasanya tanda pemberian berlebihan. Pencucian (langkah {0}) juga menurunkannya.",
@@ -11,5 +11,6 @@
  "k101009": "Semak isi padu air",
  "k101010": "Itu lebih daripada sepuluh tangki {0} liter. Semak nombor itu: resipi buku panduan adalah bagi setiap {1} L.",
  "k101011": "Satu jumlah di bawah sifar. Jumlah mestilah sifar atau lebih.",
- "k101012": "Garam tiada masalah"
+ "k101012": "Risiko garam rendah",
+ "k101013": "EC belum diuji: ukur dahulu sebelum menggunakan ini. Jika EC melebihi {0}, tunggu sehingga ujian semula menunjukkan {1} atau lebih rendah."
 }
