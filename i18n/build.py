@@ -46,6 +46,7 @@ TW_TERMS = {"釐米": "公分", "幹血粉": "乾血粉", "變幹": "變乾",
             "錶格": "表格",                                   # table, not watch
             "自制": "自製", "堆制": "堆製", "蒸制": "蒸製",      # 製 = make / process
             "配制": "配製", "編制": "編製",
+            "核準": "核准",                                   # approve: 核准 (newer OpenCC writes 核準)
             "衝到": "沖到", "衝下去": "沖下去", "衝不掉": "沖不掉",  # 沖 = flush with water
             "台南": "臺南"}                                   # one spelling, as in 臺灣 / 臺南區農業改良場
 def tw(t):

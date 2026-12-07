@@ -20,6 +20,16 @@ The app is available in **English, 简体中文, 繁體中文 and Bahasa Melayu*
 | Sources | Every source used |
 | Get microbes | Where to look for mycorrhizal fungi, PSB and *Bacillus* products in Malaysia (sourcing research, not Dr. Huang's recommendations) |
 
+### Pictures
+
+Every main tab has large illustrations, drawn in code so they work offline, follow dark mode and are translated with the rest of the app:
+
+- **Core principles → Principles in pictures**: eight "Try it" pictures with buttons or sliders: the disease triangle, microbes unlocking phosphorus, why covered soil turns salty, nutrients blocking each other, the pH lever, how water carries food to the root, coarse fibre versus fast meal, and fertilizer reaching the well. Each principle card has a "See it in a picture" button.
+- **Recovery playbook**: a picture in most steps: sampling two depths, breaking the hardpan, flood-leaching and subsurface drains, pH, organic matter, nursery inoculation, the EC base-fertilizer rule, the melon N-P-K split, and rice rotation.
+- **Overview**: the whole method as one cycle. **Symptom guide**: tap the part of the plant to filter. **Soil test checker**: sampling and the EC rule. **Get microbes**: the phosphorus picture. **Field evidence**: a crop picture on each trial. **Glossary**: a category icon on each term.
+
+The picture code is in `src/app.html` between `/*FIGJS*/` and `/*/FIGJS*/` (styles between `/*FIGCSS*/` and `/*/FIGCSS*/`). Teaching sketches are labelled as such; numbers in pictures come from the same sources as the text.
+
 Yields and rates are shown per **acre** (converted from the papers' per-0.1-hectare figures).
 
 ## Install and offline use
