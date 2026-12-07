@@ -1,0 +1,15 @@
+{
+ "k101000": "Do not lime on this report: calcium and magnesium are already high. Low pH with high calcium and magnesium usually comes from acidifying fertilizer (ammonium, sulfur). Cut ammonium fertilizer, retest pH, and lime only if a lime-requirement test asks for it. In acid soil, potassium, calcium and magnesium wash out and aluminium becomes toxic. At low pH, phosphorus binds to iron and aluminium, so add phosphate-solubilizing bacteria and organic matter. Choose AMF suited to acidic soil.",
+ "k101001": "Apply agricultural lime (calcium carbonate) based on a lime-requirement test, aiming for about {0}. Not dolomite or GML: magnesium is already high. In acid soil, potassium, calcium and magnesium wash out and aluminium becomes toxic. At low pH, phosphorus binds to iron and aluminium, so add phosphate-solubilizing bacteria and organic matter. Choose AMF suited to acidic soil.",
+ "k101002": "Lime only as much as a lime-requirement test asks for, aiming for about {0}, and use dolomite or GML, not calcium lime: calcium is already high. In acid soil, potassium, calcium and magnesium wash out and aluminium becomes toxic. At low pH, phosphorus binds to iron and aluminium, so add phosphate-solubilizing bacteria and organic matter. Choose AMF suited to acidic soil.",
+ "k101003": "Avoid calcium lime and gypsum; for the acidity use only the measured dolomite dose above. High-Ca soils can starve crops of Mg and trace elements, which invites soil-borne disease (as in Yunlin peanuts).",
+ "k101004": "Agricultural lime (calcium carbonate) if pH is low, not dolomite or GML: magnesium is already high. Gypsum adds salt, so wait until a retest shows EC at {0} or lower.",
+ "k101005": "Agricultural lime (calcium carbonate) if pH is low, or gypsum if pH is fine. Not dolomite or GML: magnesium is already high.",
+ "k101006": "Stop Mg-containing amendments, including dolomite and GML. Usually a sign of over-application. Leaching (step {0}) also lowers it.",
+ "k101007": "Enter the water volume",
+ "k101008": "Type how many litres of water go in the drum (the handbook recipes are per {0} L).",
+ "k101009": "Check the water volume",
+ "k101010": "That is more than ten {0}-litre tanks. Check the number: the handbook recipes are per {1} L.",
+ "k101011": "An amount is below zero. Amounts must be zero or more.",
+ "k101012": "Salt is no problem"
+}

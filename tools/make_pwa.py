@@ -45,7 +45,7 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'skipWaiting') self.skipWaiting();
-  if (event.data && event.data.type === 'cacheFonts') {
+  if (event.data && event.data.type === 'cacheFonts' && Array.isArray(event.data.urls)) {
     event.waitUntil((async () => {
       const cache = await caches.open(FONT_CACHE);
       for (const u of event.data.urls.slice(0, 200)) {
