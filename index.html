@@ -545,8 +545,9 @@ footer{border-top:1px solid var(--line);padding-block:20px 36px;color:var(--mute
 .lp-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lp-seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .lp-seg[data-multi] button[aria-pressed="true"]::before{content:"✓ "}
-.lp-range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;font-size:.92rem;font-weight:600}
+.lp-range{display:grid;grid-template-columns:minmax(55%,1fr) auto;align-items:center;gap:10px;font-size:.92rem;font-weight:600}
 .lp-range>span{grid-column:1/-1}
+.lp-range output{text-align:right;line-height:1.25;overflow-wrap:anywhere}
 .lp-range input{width:100%;min-width:0;accent-color:var(--accent);min-height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:pan-y}
 .lp-range input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--p,0%),var(--line) var(--p,0%))}
 .lp-range input::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
@@ -1944,7 +1945,7 @@ function F_ROT(){
   s+=soilRect(196,118,124,30,'h',4,5)+`<rect x="196" y="106" width="124" height="12" class="w2"/>`+[210,228,246,264,282,300].map(x=>`<path d="M${x} 112V84M${x} 100l-6-12M${x} 100l6-12" class="lf2s" stroke-width="2" fill="none" stroke-linecap="round"/>`).join('');
   s+=`<text x="258" y="44" text-anchor="middle" class="tx">Flooded paddy rice</text>`;
   s+=`<path d="M150 70Q170 40 190 70" class="acc nof" stroke-width="3"/><path d="M184 62l6 8 4-10" class="acc nof" stroke-width="3" stroke-linecap="round"/><path d="M190 150Q170 180 150 150" class="acc nof" stroke-width="3"/><path d="M156 158l-6-8-4 10" class="acc nof" stroke-width="3" stroke-linecap="round"/>`;
-  s+=`<text x="20" y="176" class="tx">Nematodes per 100 g soil</text><text x="320" y="176" text-anchor="end" class="tnb">204 → 31</text><text x="20" y="200" class="tx">Soil EC, dS/m</text><text x="320" y="200" text-anchor="end" class="tnb">0.63 → 0.33</text>`;
+  s+=`<text x="20" y="176" class="tx">Nematodes per 100 g soil</text><text x="320" y="176" text-anchor="end" class="tnb">204 → 31</text><text x="20" y="200" class="tx" data-ect="Soil EC, {{u}}" data-fitw="170">Soil EC, dS/m</text><text x="320" y="200" text-anchor="end" class="tnb" data-ect="{{0.63}} → {{0.33}}" data-fitw="120">0.63 → 0.33</text>`;
   return lpFig({kind:'rot',t:'Rotate with flooded rice',
     svg:svgA('0 0 340 214',s,'Greenhouse melon rotated with flooded paddy rice: nematodes fell from 204 to 31 per 100 g soil and EC from 0.63 to 0.33.'),
     caps:[['','The flood leaches salt and drowns nematodes, and the rice adds organic matter when ploughed in. Measured in a greenhouse: nematodes 204 → 31 (limit under 40), EC 0.63 → 0.33 dS/m.']]});
@@ -2003,9 +2004,20 @@ LP_RANGE.ecrule=(fig,v)=>{
 /* The picture's scale is EC 1:5 in dS/m (the handbook rule). On screen every number, the axis and the
    readout are shown in the unit and lab method chosen in the soil checker, and its slider follows the reading. */
 function ecruleUnit(){const m=document.getElementById('ec-method'),u=document.getElementById('ec-unit');
-  if(!m||!u||typeof ecCur!=='function')return{s:null,u:'dS/m',m:'EC 1:5'};const s=ecCur();return{s,u:EC_UNIT_TXT[s.u]||'dS/m',m:s.m==='ECe'?'ECe':'EC '+s.m}}
+  if(!m||!u||typeof ecCur!=='function')return{s:null,u:'dS/m',m:'EC 1:5',tag:'dS/m'};const s=ecCur(),uu=EC_UNIT_TXT[s.u]||'dS/m',mm=s.m==='ECe'?'ECe':'EC '+s.m;
+  return{s,u:uu,m:mm,tag:uu+(s.m==='1:5'?'':' ('+mm+')')}}
+/* Other pictures that quote a soil EC (values written as EC 1:5 in dS/m) show it in the chosen unit and method.
+   Captions are matched by figure kind; SVG texts carry their own data-ect template. */
+const EC_CAPS={salt:{flood:"Dr. Huang's fix: stir the soil, flood it for about a week, drain, then retest. Repeat until EC is below {{0.6}} {{u}}. In Budai, deep ploughing plus flooding took EC from {{3.41}} to {{0.33}}."},
+  rot:{'':'The flood leaches salt and drowns nematodes, and the rice adds organic matter when ploughed in. Measured in a greenhouse: nematodes 204 → 31 (limit under 40), EC {{0.63}} → {{0.33}} {{u}}.'},
+  saltcrop:{over:"Above Dr. Huang's {{0.6}} target most crops lose yield. Flush the salt before planting."}};
+function ecFigSync(U){const fill=t=>t.replace(/\{\{([\d.]+)\}\}/g,(m,v)=>ecruleNum(parseFloat(v))).replace(/\{\{u\}\}/g,U.tag),key=U.tag+'|'+(U.s?U.s.t:'');
+  const set=(el,t)=>{if(el.dataset.ecu===key)return;el.dataset.ecu=key;el.textContent=fill(t)};
+  document.querySelectorAll('[data-ect]').forEach(el=>set(el,el.dataset.ect));
+  Object.entries(EC_CAPS).forEach(([k,m])=>document.querySelectorAll(`figure[data-kind="${k}"] .lp-cap`).forEach(p=>{const w=p.dataset.when||'';if(m[w]!=null)set(p,m[w])}));
+  document.querySelectorAll('figure[data-kind="saltcrop"] .lp-range input').forEach(i=>i.dispatchEvent(new Event('input')))}
 function ecruleNum(v){const {s}=ecruleUnit();const n=s?ecFrom15(v,s):v;return n.toLocaleString('en-US',{maximumFractionDigits:3,useGrouping:false})}
-function ecruleSync(){const U=ecruleUnit(),n=ecruleNum;
+function ecruleSync(){const U=ecruleUnit(),n=ecruleNum;ecFigSync(U);
   const cap={full:`Below ${n(.1)}: use the full recommended rate.`,usual:`${n(.1)}–${n(.2)}: use the usual amount.`,q:`${n(.2)}–${n(.3)}: cut the usual amount by ¼.`,tq:`${n(.3)}–${n(.4)}: cut the usual amount by ¾.`,
     none:`Above ${n(.4)}: no base fertilizer. The soil already holds plenty; flood-leach if EC is above ${n(.6)}.`};
   const ec=typeof val==='function'&&document.getElementById('in-ec')?val('ec'):null;
@@ -2265,14 +2277,14 @@ function F_SALTCROP(){
   s+=`<rect x="10" y="237" width="11" height="11" rx="3" class="goodf"/><text x="26" y="246" class="tx" data-fitw="80">Full yield</text><rect x="112" y="237" width="11" height="11" rx="3" fill="#E0A030"/><text x="128" y="246" class="tx" data-fitw="84">Yield falls</text><rect x="218" y="237" width="11" height="11" rx="3" class="badf"/><text x="234" y="246" class="tx" data-fitw="100">Over half lost</text>`;
   return lpFig({kind:'saltcrop',t:'Turn up the salt',
     svg:svgA('0 0 340 256',s,'Six crops from most to least salt-sensitive: strawberry, carrot, lettuce, tomato, cucumber, zucchini. As soil EC rises they turn yellow, then wilt.'),
-    ctl:lpRange('Soil EC (1:5, dS/m)',0,1.2,0.05,0.3),
+    ctl:lpRange('Your soil EC',0,1.2,0.05,0.3),
     caps:[['allok','At this salt level all six crops give full yield.'],['some','Sensitive crops such as strawberry and carrot lose yield first; zucchini holds on longest.'],['over','Above Dr. Huang\'s 0.6 target most crops lose yield. Flush the salt before planting.']],
     note:'Limits from FAO Paper 29, converted to EC 1:5 for the soil texture chosen above.'});
 }
 LP_RANGE.saltcrop=(fig,e)=>{const tx=document.getElementById('salt-tex'),f=tx&&parseFloat(tx.value)||10;const t=[];let ok=0;
   SC_CROPS.forEach(([,a,b],i)=>{const k=e>b/f?'half':e>a/f?'lose':'ok';if(k==='ok')ok++;t.push(`c${i}${k}`)});
   t.push(ok===6?'allok':e>0.6?'over':'some');const c=fig.querySelector('.scrust');if(c)c.style.opacity=cl01((e-0.3)/0.6);
-  fig._tok=t;return e.toFixed(2)};
+  fig._tok=t;const own=fig._real!=null&&Math.abs(Math.min(1.2,Math.round(fig._real/0.05)*0.05)-e)<1e-6?fig._real:e;return (typeof ecruleNum==='function'?ecruleNum(own)+' '+ecruleUnit().tag:e.toFixed(2))};
 const LAB_STRIP=()=>stripArt([
  {svg:svgA('0 0 96 80',`<path d="M26 16h44l-5 56H31Z" class="nof inks" stroke-width="2.5"/><path d="M28 30h40l-3 42H31Z" class="w2"/><path d="M32 64h32l-1 8H33Z" class="h"/><text x="84" y="40" text-anchor="middle" class="tnb">1:5</text>`),cap:'EC: 1 part soil, 5 parts water'},
  {svg:svgA('0 0 96 80',`<path d="M26 16h44l-5 56H31Z" class="nof inks" stroke-width="2.5"/><path d="M30 46h36l-2 26H32Z" class="w2"/><path d="M31 58h34l-1 14H32Z" class="h"/><text x="84" y="40" text-anchor="middle" class="tnb">1:1</text>`),cap:'pH: 1 part soil, 1 part water'},
@@ -2300,7 +2312,8 @@ function scDecor(){
   document.querySelectorAll('#rx>li[data-ic]:not(.has-ic)').forEach(l=>{l.classList.add('has-ic');l.insertAdjacentHTML('afterbegin',icoSvg(l.dataset.ic,'il rx-ic'))});
   mysoilUpdate();ecruleSync();
   const ec=val('ec'),sf=document.querySelector('figure[data-kind="saltcrop"] input');
-  if(sf&&ec!=null&&ec>=0){sf.value=Math.min(1.2,Math.round(ec/0.05)*0.05).toFixed(2);sf.dispatchEvent(new Event('input'))}
+  if(sf&&!sf._own){sf._own=1;const f=sf.closest('figure'),mine=()=>{f._real=null};sf.addEventListener('pointerdown',mine);sf.addEventListener('keydown',mine)}
+  if(sf&&ec!=null&&ec>=0){sf.closest('figure')._real=ec;sf.value=Math.min(1.2,Math.round(ec/0.05)*0.05).toFixed(2);sf.dispatchEvent(new Event('input'))}
 }
 function mountSC(){
   const html=h=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
@@ -2955,7 +2968,10 @@ function convHtml(h){return h.split(/(<[^>]+>)/).map(p=>p.startsWith('<')?p:conv
 const SC=new WeakMap();
 function scriptPass(root){const W=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);let n;while(n=W.nextNode()){const v=n.nodeValue;if(!/[\u3400-\u9fff]/.test(v)&&!SC.has(n))continue;if(n.parentElement&&n.parentElement.closest('[data-noi18n],script,style'))continue;let r=SC.get(n);if(!r||v!==r.out){r={src:v,out:v};SC.set(n,r)}const want=LANG.startsWith('zh')?convScript(r.src):r.src;if(want!==v)n.nodeValue=want;r.out=want}}
 function stripZh(h){return h.replace(RE_SPAN_LEAD,'$1').replace(RE_SPAN_TAIL,'').replace(/\s*[（(]\s*<span class="zh">[^<]*<\/span>\s*[）)]/g,'').replace(/\s*<span class="zh">[^<]*<\/span>/g,'')}
-function tr(s){if(!LANG||LANG==='en'||!s)return s;const {key,nums}=i18nKey(s);const t=I18N_DICT[LANG]&&I18N_DICT[LANG][key];return t?fillNums(t,nums):s}
+const EC_TAG=/(?:µS\/cm|mS\/cm|mmhos\/cm|ppm \((?:500|700)\)|dS\/m)(?: \((?:ECe|EC 1:2\.5|EC 1:2|EC 1:1)\))?/g;
+function tr(s){if(!LANG||LANG==='en'||!s)return s;const D=I18N_DICT[LANG];if(!D)return s;let {key,nums}=i18nKey(s);let t=D[key];if(t)return fillNums(t,nums);
+  const tags=[];const s2=String(s).replace(EC_TAG,m=>{tags.push(m);return 'dS/m'});if(!tags.some(x=>x!=='dS/m'))return s;
+  ({key,nums}=i18nKey(s2));t=D[key];if(!t)return s;let i=0;return fillNums(t,nums).replace(/dS\/m/g,()=>tags[Math.min(i++,tags.length-1)])}
 function splitCase(el){const kids=el.children.length;if(kids<2)return false;for(const n of el.childNodes)if(n.nodeType===3&&n.nodeValue.trim())return false;return true}
 function inlineOnly(el){for(const n of el.childNodes){if(n.nodeType===1){if(!INLINE.has(n.tagName)||!inlineOnly(n))return false}}return true}
 function i18nWalk(el,out){
