@@ -12,5 +12,6 @@
  "k101010": "Itu lebih daripada sepuluh tangki {0} liter. Semak nombor itu: resipi buku panduan adalah bagi setiap {1} L.",
  "k101011": "Satu jumlah di bawah sifar. Jumlah mestilah sifar atau lebih.",
  "k101012": "Risiko garam rendah",
- "k101013": "EC belum diuji: ukur dahulu sebelum menggunakan ini. Jika EC melebihi {0}, tunggu sehingga ujian semula menunjukkan {1} atau lebih rendah."
+ "k101013": "Ukur EC sebelum menggunakan ini. Jika EC {0} atau lebih rendah, gunakan seperti di bawah; jika melebihi {1}, tunggu sehingga ujian semula menunjukkan {2} atau lebih rendah.",
+ "k101014": "Hanya sedikit baja larut yang tinggal dalam tanah, jadi gunakan kadar baja asas penuh yang disyorkan dan jangan kurangkan. Mikrob tetap membantu akar menyerap baja yang diberi."
 }
