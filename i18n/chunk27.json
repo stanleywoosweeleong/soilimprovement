@@ -1,0 +1,5 @@
+{
+ "k100400": "<span class=\"ec-warn\">This reading becomes <b>{0} dS/m</b> at EC {1}:{2}, far above what soil reaches. Check the unit and the lab method.</span>",
+ "k100401": "<span class=\"ec-warn\">This reading becomes <b>{0} dS/m</b> at EC {1}:{2}, almost pure water. Check the unit.</span>",
+ "k100402": "Soil EC"
+}

@@ -1,0 +1,5 @@
+{
+ "k100400": "<span class=\"ec-warn\">Bacaan ini menjadi <b>{0} dS/m</b> pada EC {1}:{2}, jauh melebihi paras yang boleh dicapai tanah. Semak unit dan kaedah makmal.</span>",
+ "k100401": "<span class=\"ec-warn\">Bacaan ini menjadi <b>{0} dS/m</b> pada EC {1}:{2}, hampir seperti air tulen. Semak unit.</span>",
+ "k100402": "EC tanah"
+}
