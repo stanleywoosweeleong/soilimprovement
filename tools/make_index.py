@@ -12,7 +12,7 @@ head, body = s[:cut], s[cut:]
 page = (
     '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-    '<meta name="description" content="Dr. Huang Jui-chang\'s soil research and soil recovery methods, in English, Simplified Chinese, Traditional Chinese and Malay.">\n'
+    '<meta name="description" content="Dr. Huang Jui-chang\'s soil research and soil recovery methods, in English, Simplified Chinese, Traditional Chinese and Malay. By Woo Brothers.">\n'
     '<link rel="manifest" href="manifest.webmanifest">\n'
     '<meta name="theme-color" content="#2B2119" media="(prefers-color-scheme: light)">\n'
     '<meta name="theme-color" content="#120D09" media="(prefers-color-scheme: dark)">\n'

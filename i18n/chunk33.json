@@ -13,5 +13,6 @@
  "k101011": "An amount is below zero. Amounts must be zero or more.",
  "k101012": "Low salt risk",
  "k101013": "Measure EC before applying this. If EC is {0} or lower, apply as below; if it is above {1}, wait until a retest shows {2} or lower.",
- "k101014": "Little soluble fertilizer is left in the soil, so use the full recommended base rate and do not cut it. Microbes still help roots take up what you apply."
+ "k101014": "Little soluble fertilizer is left in the soil, so use the full recommended base rate and do not cut it. Microbes still help roots take up what you apply.",
+ "k101015": "More apps:"
 }
