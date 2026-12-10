@@ -2,17 +2,17 @@
 cache version is a hash of the shipped files, so every change triggers an update."""
 import hashlib, json, os, sys
 root = sys.argv[1] if len(sys.argv) > 1 else "."
-FILES = ["index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
-         "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon.ico"]
+FILES = ["index.html", "manifest.webmanifest", "icons/soil-recovery-icon-192.png", "icons/soil-recovery-icon-512.png",
+         "icons/soil-recovery-icon-maskable-512.png", "icons/soil-recovery-apple-touch-icon.png", "icons/soil-recovery-favicon-32.png", "icons/soil-recovery-favicon.ico"]
 manifest = {
     "id": "/soilimprovement/", "name": "土壤修复 Soil Recovery", "short_name": "土壤修复",
     "description": "Dr. Huang Jui-chang's soil research and soil recovery methods, in English, Simplified Chinese, Traditional Chinese and Malay. Works offline.",
     "lang": "en", "dir": "ltr", "start_url": "./", "scope": "./", "display": "standalone",
     "background_color": "#F2F4EE", "theme_color": "#2B2119", "categories": ["education", "productivity"],
     "icons": [
-        {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-        {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-        {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+        {"src": "icons/soil-recovery-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icons/soil-recovery-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icons/soil-recovery-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 open(os.path.join(root, "manifest.webmanifest"), "w", encoding="utf-8").write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
 import subprocess
 missing = [f for f in FILES if not os.path.exists(os.path.join(root, f))]
