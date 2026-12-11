@@ -59,16 +59,26 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(fontFromCache(req).catch(() => new Response('', { status: 504 })));
     return;
   }
-  if (url.origin !== self.location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-  if (req.mode === 'navigate') {
+  const scope = new URL(self.registration.scope).pathname;
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(scope)) return;
+  // The app's own address (the folder or index.html) is always answered with the cached app,
+  // for a page visit and for any other request too: Chrome checks offline support by asking
+  // for the start address without it being a page visit, and that used to miss the cache and fail.
+  const isApp = url.pathname === scope || url.pathname === scope + 'index.html';
+  if (isApp) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       return (await cache.match('./index.html')) || fetch(req);
-    })());
+    })().catch(() => Response.error()));
+    return;
+  }
+  // Another page in the folder: the network first, this app's cache when offline (never the app itself).
+  if (req.mode === 'navigate') {
+    event.respondWith(fetch(req).catch(async () => (await (await caches.open(CACHE)).match(req, { ignoreSearch: true })) || Response.error()));
     return;
   }
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     return (await cache.match(req, { ignoreSearch: true })) || fetch(req);
-  })());
+  })().catch(() => Response.error()));
 });
